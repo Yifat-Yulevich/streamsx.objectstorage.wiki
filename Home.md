@@ -45,4 +45,5 @@ param (related to Parquet enhancements)
 
 ```
 For full parameters spec, please refer to SPLDOC at: https://ibm.box.com/s/ta8brdshd08lwyxa5gyggi914aijrh2x
+
 The implementation (still in progress) is currently available at: https://github.ibm.com/APYASIC/streamsx.objectstorage/tree/parquetWriter

@@ -1,23 +1,21 @@
-# Object Storage Parquet sink operator proposal
+# Object Storage Toolkit: Parquet storage format (sink) support proposal
 # Goal
-A new operator that supports parquet sink for Object Storage S3. is designed to work well with HTTP(S) REST services in asynchronous manner.
+Provide parquet storage format support for Object Storage sink operator. 
 
 # Issues
-* Current Object Storage toolkit doesn't support S3 Parquet Sink.
+* Current Object Storage toolkit doesn't support Parquet Sink.
 * Streaming pipelines as well as other streams applications are required to create Object Storage objects in Parquet format. 
 
 # Functionality concepts
-* The Parquet sink will allow Streaming Pipelines/Streams applications to reate parquet objects in a simple way.
 
-* The operator will convert the Streams tuple to Parquet schema, handle the columenar formatting, handle the partitioning 
+* The enhanced operator will utilize Parquet-mr in addition to hadoop fs to manage the objects on Object storage. All the connectors (swift, AWS (s3a), COS) use local disk space to mange the object before closing and uploading it to object storage (in AWS (s3a) - it is possible to use memory buffer for that purpose.
 
-makes an HTTP(S) request for each tuple arriving on its input port.
-* The request is placed on a queue(s) and the calling thread is released
-* Each queue has a working thread that sends out the HTTP request with a callback to handle the response, keeping the input tuple data.
-* When the response arrives, it will call the callback with the response parameters (including the input tuple data)
-* The operator will provide an output section to allow output manipulations
+* The enhanced operator will convert the Streams tuple to Parquet schema, handle the columnar formatting, provide the support for Parquet partitioning 
+
+* The enhanced Object Storage sink will allow Streaming Pipelines/Streams applications to create parquet storage format objects in a simple way.
+
 ```
-param
+param (related to Parquet enhancements)
     url : "http://httpbin.org/" + action ;
     // url can be any expression (action is an attribute of an input tuple)
     method : GET ;

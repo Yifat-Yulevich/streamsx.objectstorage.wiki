@@ -18,6 +18,9 @@ Provide parquet storage format support for Object Storage sink operator.
 
 ```
 param (related to Parquet enhancements)
+    // Specifies the storage format. Possible values are: raw/parquet. The default is raw, i.e. the data is stored in the same format as received. 
+    storageFormat :"parquet";
+
     // The size in bytes of row group being buffered in memory. The default is 128M. 
     parquetBlockSize : 1024L * 1024L * 128L ;
 
@@ -39,9 +42,7 @@ param (related to Parquet enhancements)
     // Specifies parquet writer version. The default is version 1. 
     parquetWriterVersion :"v1";
 
-    // Specifies the storage format. Possible values are: raw/parquet. The default is raw, i.e. the data is stored in the same format as received. 
-    storageFormat :"parquet";
-
 
 ```
 For full parameters spec, please refer to SPLDOC at: https://ibm.box.com/s/ta8brdshd08lwyxa5gyggi914aijrh2x
+The implementation (still in progress) is currently available at: https://github.ibm.com/APYASIC/streamsx.objectstorage/tree/parquetWriter

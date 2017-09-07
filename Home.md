@@ -10,7 +10,7 @@ Provide parquet storage format support for Object Storage sink operator.
 
 * The enhanced operator will utilize Parquet-mr in addition to hadoop fs to manage the objects on Object storage. All the connectors (Swift, AWS (s3a), COS) use local disk space to mange the object before closing and uploading it to object storage (in AWS (s3a) - it is possible to use in-memory buffer for that purpose).
 
-* The enhanced operator will convert the Streams tuple to Parquet schema, handle the columnar formatting, provide the support for Parquet partitioning 
+* The enhanced operator will convert the Streams tuple to Parquet schema, handle the columnar formatting, and provide the support for Parquet partitioning 
 
 * The initialized version will use flattened tuple schema only (nested tuples will be supported later)
 

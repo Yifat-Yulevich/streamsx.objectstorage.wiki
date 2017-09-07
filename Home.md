@@ -14,6 +14,8 @@ Provide parquet storage format support for Object Storage sink operator.
 
 * The initialized version will use flattened tuple schema only (nested tuples will be supported later)
 
+* As Parquet sink will have to get a complete tuple the row version (non parquet) will provide either a single blob or string attribute (backwards compatibility) or have additional dataAttribute parameter that will specify the tuple's attribute name that contains the data to be written.
+
 * The enhanced Object Storage sink will allow Streaming Pipelines/Streams applications to create parquet storage format objects in a simple way, using different rolling policies (size, time, number of tuples per object).
 
 ```
@@ -24,7 +26,7 @@ param (related to Parquet enhancements)
     // The size in bytes of row group being buffered in memory. The default is 128M. 
     parquetBlockSize : 1024L * 1024L * 128L ;
 
-    // Specify compression type. Supported compression formats are: SNAPPY (creates object with ".snappy" suffix),GZIP (creates object with ".gz" suffix),LZO (creates object with ".lzo" suffix),UNCOMPRESSED (default)
+    // Specify compression type. Supported compression formats are: SNAPPY,GZIP,LZO,UNCOMPRESSED (default)
     parquetCompression : "SNAPPY" ;
 
     //Dictionary page size when dictionary encoding is used (the dictionary page size works like the page size but for dictionary). 
